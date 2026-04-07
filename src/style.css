@@ -1,0 +1,54 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  justify-content: center;
+  padding: 1em;
+  border-bottom: 1px solid black;
+}
+
+#search-form {
+  display: flex;
+  gap: 0.5em;
+}
+
+#search-form input[name='location'] {
+  padding-left: 10px;
+  border-radius: 5px;
+  border: 1px solid black;
+}
+
+#search-form button[type='submit'] {
+  padding: 2px 8px;
+  border: 1px solid black;
+  border-radius: 5px;
+}
+
+#temp-button-group {
+  display: flex;
+  width: 100px;
+  height: 30px;
+}
+
+.temp-button {
+  flex: 1;
+  border: none;
+}
+
+.temp-button.left {
+  border-radius: 5px 0 0 5px;
+}
+
+.temp-button.right {
+  border-radius: 0 5px 5px 0;
+}
+
+.temp-button.active {
+  background-color: #0095ff;
+}
