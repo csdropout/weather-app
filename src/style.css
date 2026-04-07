@@ -52,3 +52,45 @@ header {
 .temp-button.active {
   background-color: #0095ff;
 }
+
+#main-content {
+  padding: 1em;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 2fr 1fr 1fr;
+  border: 1px solid black;
+  padding: 0.5rem;
+  border-radius: 8px;
+  place-items: center;
+}
+
+.day-text,
+.temp-text {
+  font-size: 1.5rem;
+}
+
+.min-temp-text {
+  color: lightslategray;
+}
+
+.precipitation-chance-text,
+.condition-text {
+  grid-column: 1 / 3;
+  justify-self: start;
+}
+
+.forecast-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#forecast-card-group {
+  width: 100%;
+  display: grid;
+  gap: 0.5em;
+  grid-template-columns: repeat(auto-fit  , minmax(250px, 1fr));
+}
