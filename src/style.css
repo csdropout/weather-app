@@ -27,13 +27,13 @@ button:hover {
   gap: 0.5em;
 }
 
-#search-form input[name='location'] {
+#search-form input[name="location"] {
   padding-left: 10px;
   border-radius: 5px;
   border: 1px solid black;
 }
 
-#search-form button[type='submit'] {
+#search-form button[type="submit"] {
   padding: 2px 8px;
   border: 1px solid black;
   border-radius: 5px;
@@ -137,4 +137,11 @@ button:hover {
 .detail {
   padding: 0.25rem;
   background-color: white;
+}
+
+footer {
+  border-top: 1px solid black;
+  text-align: center;
+  padding: 1em;
+  background-color: #bebebe;
 }
