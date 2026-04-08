@@ -11,6 +11,7 @@ function renderForecastGroup(data) {
     "Saturday",
   ];
   const cardGroup = document.querySelector("#forecast-card-group");
+  cardGroup.textContent = "";
   for (const d of data) {
     const card = document.createElement("div");
     const dayText = document.createElement("p");
