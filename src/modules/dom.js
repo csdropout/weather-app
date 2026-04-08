@@ -1,4 +1,4 @@
-export { renderForecastGroup, renderCurrentConditions };
+export { renderForecastGroup, renderCurrentConditions, renderGIPHY };
 
 function renderForecastGroup(data) {
   const dayNames = [
@@ -46,15 +46,14 @@ function renderForecastGroup(data) {
   }
 }
 
-function renderCurrentConditions(data, giphyURL) {
-  const card = document.querySelector(".current-condition-card");
-  card.textContent = "";
-
-  const giphy = document.createElement("img");
+function renderGIPHY(giphyURL) {
+  const giphy = document.querySelector("#giphy");
   giphy.src = giphyURL;
+}
 
-  const details = document.createElement("div");
-  details.classList.add("current-condition-details");
+function renderCurrentConditions(data) {
+  const details = document.querySelector(".current-condition-details");
+  details.textContent = "";
 
   const time = document.createElement("p");
   const temp = document.createElement("p");
@@ -89,5 +88,4 @@ function renderCurrentConditions(data, giphyURL) {
     uvIndex,
     condition,
   );
-  card.append(giphy, details);
 }

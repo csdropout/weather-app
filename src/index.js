@@ -1,6 +1,6 @@
 import "./style.css";
 import { fetchWeatherData, fetchGIPHY, extractCurrentConditions, extractDayConditions } from "./modules/API.js";
-import { renderForecastGroup, renderCurrentConditions } from "./modules/dom.js";
+import { renderForecastGroup, renderCurrentConditions, renderGIPHY } from "./modules/dom.js";
 
 const searchForm = document.querySelector("#search-form");
 const inputLocation = document.querySelector("input[name='location']");
@@ -35,8 +35,9 @@ function flow() {
     const currentConditions = extractCurrentConditions(data.currentConditions);
     const forecastDays = extractDayConditions(data.days);
     fetchGIPHY(currentConditions.conditions).then((url) => {
-      renderCurrentConditions(currentConditions, url);
+      renderGIPHY(url);
     });
+    renderCurrentConditions(currentConditions);
     renderForecastGroup(forecastDays);
   });
 }
