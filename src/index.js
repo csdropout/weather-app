@@ -49,9 +49,10 @@ searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const inputTrimmed = inputLocation.value.trim();
   if (!inputTrimmed) {
-    console.log("No value");
+    inputLocation.setCustomValidity("Field cannot be empty");
     return;
   }
+  inputLocation.setCustomValidity("");
   stateManager.setLocation(inputTrimmed);
   flow();
 });
