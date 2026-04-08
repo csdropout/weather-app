@@ -1,4 +1,4 @@
-export { renderForecastGroup, renderCurrentConditions, renderGIPHY };
+export { renderForecastGroup, renderCurrentConditions, renderGIPHY, renderLocationHeading};
 
 function renderForecastGroup(data) {
   const dayNames = [
@@ -44,6 +44,11 @@ function renderForecastGroup(data) {
     card.append(dayText, tempText, precipitationChanceText, conditionText);
     cardGroup.appendChild(card);
   }
+}
+
+function renderLocationHeading(location) {
+  const heading = document.querySelector(".current-country");
+  heading.textContent = location;
 }
 
 function renderGIPHY(giphyURL) {

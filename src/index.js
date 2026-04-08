@@ -1,6 +1,6 @@
 import "./style.css";
 import { fetchWeatherData, fetchGIPHY, extractCurrentConditions, extractDayConditions } from "./modules/API.js";
-import { renderForecastGroup, renderCurrentConditions, renderGIPHY } from "./modules/dom.js";
+import { renderForecastGroup, renderCurrentConditions, renderGIPHY, renderLocationHeading } from "./modules/dom.js";
 
 const searchForm = document.querySelector("#search-form");
 const inputLocation = document.querySelector("input[name='location']");
@@ -32,8 +32,11 @@ function flow() {
     stateManager.getLocation(),
     stateManager.getUnitGroup()
   ).then(data => {
+    const resolvedAddress = data.resolvedAddress;
     const currentConditions = extractCurrentConditions(data.currentConditions);
     const forecastDays = extractDayConditions(data.days);
+    stateManager.setLocation(resolvedAddress);
+    renderLocationHeading(resolvedAddress);
     fetchGIPHY(currentConditions.conditions).then((url) => {
       renderGIPHY(url);
     });
