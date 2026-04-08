@@ -1,4 +1,4 @@
-export { renderForecastGroup };
+export { renderForecastGroup, renderCurrentConditions };
 
 function renderForecastGroup(data) {
   const dayNames = [
@@ -43,4 +43,50 @@ function renderForecastGroup(data) {
     card.append(dayText, tempText, precipitationChanceText, conditionText);
     cardGroup.appendChild(card);
   }
+}
+
+function renderCurrentConditions(data, giphyURL) {
+  const card = document.querySelector(".current-condition-card");
+  card.textContent = "";
+
+  const giphy = document.createElement("img");
+  giphy.src = giphyURL;
+
+  const details = document.createElement("div");
+  details.classList.add("current-condition-details");
+
+  const time = document.createElement("p");
+  const temp = document.createElement("p");
+  const feelslike = document.createElement("p");
+  const humidity = document.createElement("p");
+  const precipitation = document.createElement("p");
+  const uvIndex = document.createElement("p");
+  const condition = document.createElement("p");
+
+  time.classList.add("current-time", "detail");
+  temp.classList.add("current-temp", "detail");
+  feelslike.classList.add("current-feelslike", "detail");
+  humidity.classList.add("current-humidity", "detail");
+  precipitation.classList.add("current-precipitation", "detail");
+  uvIndex.classList.add("current-uv", "detail");
+  condition.classList.add("current-condition", "detail");
+
+  time.textContent = `Time: ${data.datetime}`;
+  temp.textContent = `Temp: ${data.temp}`;
+  feelslike.textContent = `Feels like: ${data.feelslike}`;
+  humidity.textContent = `Humidity: ${data.humidity}`;
+  precipitation.textContent = `Prec prob: ${data.precipprob}`;
+  uvIndex.textContent = `UV Index: ${data.uvindex}`;
+  condition.textContent = `Condition: ${data.conditions}`;
+
+  details.append(
+    time,
+    temp,
+    feelslike,
+    humidity,
+    precipitation,
+    uvIndex,
+    condition,
+  );
+  card.append(giphy, details);
 }
