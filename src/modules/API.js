@@ -1,6 +1,6 @@
 const API_KEY = "JM2Z2M3S5F5VPGVP5NSH9Y4H3";
 
-export { fetchWeatherData, fetchGIPHY };
+export { fetchWeatherData, fetchGIPHY, extractCurrentConditions, extractDayConditions};
 
 async function fetchWeatherData(location, unitGroup) {
   let url = new URL(
@@ -12,35 +12,29 @@ async function fetchWeatherData(location, unitGroup) {
   try {
     let response = await fetch(url);
     let data = await response.json();
-    console.log('Logging data');
-    console.log(data);  
-
-    let currentConditions = extractCurrentConditions(data.currentConditions);
-    console.log(currentConditions);
-
-    let days = data.days.slice(0, 5);
-    let processedDays = [];
-    for (const day of days) {
-      processedDays.push(extractDayConditions(day));
-    }
-    console.log(processedDays);
-    return [currentConditions, processedDays];
+    return data;
   } catch (e) {
     console.error(e);
   }
 }
 
-function extractDayConditions(day) {
-  return {
-    'datetime': day.datetime,
-    'tempmax': day.tempmax,
-    'tempmin': day.tempmin,
-    'conditions': day.conditions,
-    'precipprob': day.precipprob,
-    'sunrise': day.sunrise,
-    'sunset': day.sunset,
-    'icon': day.icon
+function extractDayConditions(forecastData) {
+  const forecastDays = [];
+  for (let i = 0; i < 5; i++) {
+    let day = forecastData[i];
+    const info = {
+      'datetime': day.datetime,
+      'tempmax': day.tempmax,
+      'tempmin': day.tempmin,
+      'conditions': day.conditions,
+      'precipprob': day.precipprob,
+      'sunrise': day.sunrise,
+      'sunset': day.sunset,
+      'icon': day.icon
+    }
+    forecastDays.push(info);
   }
+  return forecastDays;
 }
 
 function extractCurrentConditions(current) {
