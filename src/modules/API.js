@@ -2,12 +2,12 @@ const API_KEY = "JM2Z2M3S5F5VPGVP5NSH9Y4H3";
 
 export { fetchWeatherData, fetchGIPHY };
 
-async function fetchWeatherData(location) {
+async function fetchWeatherData(location, unitGroup) {
   let url = new URL(
     `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}`,
   );
   url.searchParams.append("key", API_KEY);
-  url.searchParams.append("unitGroup", "metric");
+  url.searchParams.append("unitGroup", unitGroup);
 
   try {
     let response = await fetch(url);
@@ -29,7 +29,6 @@ async function fetchWeatherData(location) {
     console.error(e);
   }
 }
-
 
 function extractDayConditions(day) {
   return {

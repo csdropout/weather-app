@@ -4,22 +4,60 @@ import { renderForecastGroup, renderCurrentConditions } from "./modules/dom.js";
 
 const searchForm = document.querySelector("#search-form");
 const inputLocation = document.querySelector("input[name='location']");
-searchForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  fetchWeatherData(inputLocation.value).then(([currentConditions, processedDays]) => {
-      fetchGIPHY(currentConditions.conditions).then((url) => {
-        renderCurrentConditions(currentConditions, url);
-      });
-      renderForecastGroup(processedDays);
-    },
-  );
-});
+const celsiusButton = document.querySelector("#celsius");
+const fahrenheitButton = document.querySelector("#fahrenheit");
 
-const init = (() => {
-  fetchWeatherData("Singapore").then(([currentConditions, processedDays]) => {
+const stateManager = (() => {
+  let unitGroup = "metric";
+  let location = "Singapore";
+
+  const setUnitGroup = (unit) => {
+    unitGroup = unit;
+  };
+  const getUnitGroup = () => {
+    return unitGroup;
+  };
+  const setLocation = (newLocation) => {
+    location = newLocation;
+  };
+  const getLocation = () => {
+    return location;
+  };
+
+  return { setUnitGroup, getUnitGroup, setLocation, getLocation };
+})();
+
+function flow() {
+  fetchWeatherData(
+    stateManager.getLocation(),
+    stateManager.getUnitGroup()
+  ).then(([currentConditions, forecastDays]) => {
     fetchGIPHY(currentConditions.conditions).then((url) => {
       renderCurrentConditions(currentConditions, url);
     });
-    renderForecastGroup(processedDays);
+    renderForecastGroup(forecastDays);
   });
+}
+
+searchForm.addEventListener("submit", (e) => {
+  if (!inputLocation.value) return;
+  stateManager.setLocation(inputLocation.value);
+  e.preventDefault();
+  flow();
+});
+
+celsiusButton.addEventListener("click", () => {
+  if (stateManager.getUnitGroup() === "metric") return;
+  stateManager.setUnitGroup("metric");
+  flow();
+});
+
+fahrenheitButton.addEventListener("click", () => {
+  if (stateManager.getUnitGroup() === "us") return;
+  stateManager.setUnitGroup("us");
+  flow();
+});
+
+const init = (() => {
+  flow();
 })();
