@@ -13,6 +13,15 @@ header {
   border-bottom: 1px solid black;
 }
 
+button {
+  background-color: #d3d3d3;
+}
+
+button:hover {
+  background-color: #bebebe;
+  cursor: pointer;
+}
+
 #search-form {
   display: flex;
   gap: 0.5em;
@@ -51,6 +60,10 @@ header {
 
 .temp-button.active {
   background-color: #0095ff;
+}
+
+.temp-button.active:hover {
+  background-color: #1aa0ff;
 }
 
 #main-content {
