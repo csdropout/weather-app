@@ -46,9 +46,13 @@ function flow() {
 }
 
 searchForm.addEventListener("submit", (e) => {
-  if (!inputLocation.value) return;
-  stateManager.setLocation(inputLocation.value);
   e.preventDefault();
+  const inputTrimmed = inputLocation.value.trim();
+  if (!inputTrimmed) {
+    console.log("No value");
+    return;
+  }
+  stateManager.setLocation(inputTrimmed);
   flow();
 });
 
