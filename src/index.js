@@ -55,12 +55,16 @@ searchForm.addEventListener("submit", (e) => {
 celsiusButton.addEventListener("click", () => {
   if (stateManager.getUnitGroup() === "metric") return;
   stateManager.setUnitGroup("metric");
+  celsiusButton.classList.add("active");
+  fahrenheitButton.classList.remove("active");
   flow();
 });
 
 fahrenheitButton.addEventListener("click", () => {
   if (stateManager.getUnitGroup() === "us") return;
   stateManager.setUnitGroup("us");
+  fahrenheitButton.classList.add("active");
+  celsiusButton.classList.remove("active");
   flow();
 });
 
