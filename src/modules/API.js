@@ -18,7 +18,7 @@ async function fetchWeatherData(location) {
     let currentConditions = extractCurrentConditions(data.currentConditions);
     console.log(currentConditions);
 
-    let days = data.days.slice(0, 4);
+    let days = data.days.slice(0, 5);
     let processedDays = [];
     for (const day of days) {
       processedDays.push(extractDayConditions(day));
