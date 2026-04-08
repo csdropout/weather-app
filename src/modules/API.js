@@ -1,6 +1,6 @@
 const API_KEY = "JM2Z2M3S5F5VPGVP5NSH9Y4H3";
 
-export { fetchWeatherData };
+export { fetchWeatherData, fetchGIPHY };
 
 async function fetchWeatherData(location) {
   let url = new URL(
@@ -54,5 +54,21 @@ function extractCurrentConditions(current) {
     'precipprob': current.precipprob,
     'uvindex': current.uvindex,
     'icon': current.icon
+  }
+}
+
+// GIPHY
+async function fetchGIPHY(condition) {
+  const url = new URL('https://api.giphy.com/v1/gifs/translate?api_key=AICOJVZjXQZLlIpZJORlO5IQoUpSkGiD');
+  url.searchParams.append('s', condition.concat(" weather"));
+  console.log(url);
+
+  try {
+      const response = await fetch(url);
+      const giphyData = await response.json();
+      console.log(giphyData);
+      return giphyData.data.images.original.url;
+  } catch (error) {
+      console.error(error);
   }
 }
